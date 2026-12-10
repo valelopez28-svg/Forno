@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#242220">
+  <title>FORNO — Order ahead</title>
+  <style>
+:root {
+  --flour: #f3efea;
+  --oat: #dfd5c7;
+  --charcoal: #242220;
+  --terracotta: #b56e4d;
+  --wheat: #b89672;
+  --cocoa: #5e402e;
+  --stone: #b5b0a8;
+  --gold: #f4ca64;
+  --white: #ffffff;
+  --black: #000000;
+  --ink: #191919;
+
+  --font-heading: "Pagkaki Full", serif;
+  --font-body: "The Seasons", serif;
+
+  --font-xs: 12px;
+  --font-sm: 14px;
+  --font-md: 16px;
+  --font-lg: 20px;
+  --font-xl: 24px;
+  --font-2xl: 32px;
+  --font-3xl: 48px;
+  --font-display: 64px;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+  --line-tight: 1.1;
+  --line-normal: 1.45;
+  --line-relaxed: 1.65;
+
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --shadow-none: none;
+  --shadow-soft: 0 2px 8px rgba(36, 34, 32, 0.08);
+  --shadow-medium: 0 6px 20px rgba(36, 34, 32, 0.12);
+  --shadow-strong: 0 12px 32px rgba(36, 34, 32, 0.16);
+
+  --surface-primary: var(--flour);
+  --surface-secondary: var(--oat);
+  --surface-dark: var(--charcoal);
+  --text-primary: var(--charcoal);
+  --text-secondary: var(--cocoa);
+  --text-inverse: var(--flour);
+  --accent-primary: var(--terracotta);
+  --border-subtle: var(--oat);
+  --border-strong: var(--stone);
+
+  --page-gutter: var(--space-8);
+  --section-gap: var(--space-12);
+  --content-gap: var(--space-6);
+  --inline-gap: var(--space-2);
+  --control-radius: var(--radius-sm);
+  --card-radius: var(--radius-md);
+  --panel-radius: var(--radius-lg);
+  --card-shadow: var(--shadow-soft);
+  --popover-shadow: var(--shadow-medium);
+  --modal-shadow: var(--shadow-strong);
+}
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--surface-primary);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: var(--font-md);
+      line-height: var(--line-relaxed);
+    }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .topbar {
+      position: sticky; top: 0; z-index: 5;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: var(--space-4); padding: var(--space-3) var(--page-gutter);
+      color: var(--text-inverse); background: var(--surface-dark);
+      box-shadow: var(--shadow-soft);
+    }
+    .wordmark { font: var(--weight-regular) var(--font-2xl)/var(--line-tight) var(--font-heading); letter-spacing: .02em; }
+    .topbar-note { color: var(--oat); font-size: var(--font-xs); letter-spacing: .12em; text-transform: uppercase; }
+    .cart-trigger, .primary, .secondary, .category, .qty-btn, .remove-btn {
+      border: 0; border-radius: var(--control-radius); transition: transform .15s ease, opacity .15s ease;
+    }
+    .cart-trigger {
+      display: inline-flex; align-items: center; gap: var(--space-2);
+      padding: var(--space-2) var(--space-4); background: var(--flour);
+      color: var(--charcoal); font-weight: var(--weight-bold);
+    }
+    .count {
+      display: inline-grid; place-items: center; min-width: var(--space-6); min-height: var(--space-6);
+      padding: var(--space-1); border-radius: var(--radius-pill);
+      color: var(--charcoal); background: var(--gold); font-size: var(--font-xs);
+    }
+    .hero {
+      padding: var(--space-12) var(--page-gutter) var(--space-10);
+      background: var(--surface-dark); color: var(--text-inverse);
+    }
+    .hero-inner, main, .footer-inner { width: min(100%, 1200px); margin-inline: auto; }
+    .eyebrow { margin: 0 0 var(--space-2); color: var(--gold); font-size: var(--font-xs); letter-spacing: .16em; text-transform: uppercase; }
+    h1, h2, h3, .dish-name, .confirmation-title {
+      margin: 0; font-family: var(--font-heading); font-weight: var(--weight-regular); line-height: var(--line-tight);
+    }
+    h1 { max-width: 760px; font-size: clamp(var(--font-3xl), 9vw, var(--font-display)); }
+    .hero-copy { max-width: 620px; margin: var(--space-4) 0 0; color: var(--oat); }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); color: var(--oat); font-size: var(--font-sm); }
+    .meta-chip { padding: var(--space-1) var(--space-3); border: 1px solid var(--cocoa); border-radius: var(--radius-pill); }
+    main { padding: var(--space-10) var(--page-gutter) var(--space-16); }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-6); }
+    h2 { font-size: var(--font-3xl); }
+    .muted { color: var(--text-secondary); }
+    .menu-tools { display: grid; gap: var(--space-3); margin-bottom: var(--space-6); }
+    .search {
+      width: 100%; min-height: 48px; padding: var(--space-3) var(--space-4);
+      color: var(--text-primary); background: var(--white);
+      border: 1px solid var(--border-strong); border-radius: var(--control-radius);
+      outline-color: var(--accent-primary);
+    }
+    .categories { display: flex; gap: var(--space-2); overflow-x: auto; padding-bottom: var(--space-1); }
+    .category { flex: 0 0 auto; padding: var(--space-2) var(--space-4); background: var(--oat); color: var(--charcoal); }
+    .category[aria-pressed="true"] { background: var(--charcoal); color: var(--flour); }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--space-4); }
+    .dish-card {
+      display: flex; flex-direction: column; min-width: 0; overflow: hidden;
+      background: var(--white); border: 1px solid var(--border-subtle);
+      border-radius: var(--card-radius); box-shadow: var(--card-shadow);
+    }
+    .dish-art {
+      display: grid; place-items: center; min-height: 136px; padding: var(--space-4);
+      background: var(--oat); color: var(--cocoa); text-align: center;
+      font-size: var(--font-3xl);
+    }
+    .dish-art span { display: block; font-size: var(--font-xs); letter-spacing: .12em; text-transform: uppercase; }
+    .dish-content { display: flex; flex: 1; flex-direction: column; gap: var(--space-2); padding: var(--space-4); }
+    .dish-top { display: flex; align-items: start; justify-content: space-between; gap: var(--space-2); }
+    .dish-name { font-size: var(--font-xl); }
+    .price { flex: 0 0 auto; color: var(--cocoa); font-weight: var(--weight-bold); }
+    .dish-description { margin: 0; color: var(--text-secondary); font-size: var(--font-sm); }
+    .dish-bottom { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-top: auto; padding-top: var(--space-3); }
+    .tag { color: var(--cocoa); font-size: var(--font-xs); }
+    .add-btn {
+      border: 0; border-radius: var(--control-radius); padding: var(--space-2) var(--space-3);
+      background: var(--charcoal); color: var(--flour); font-weight: var(--weight-bold);
+    }
+    .add-btn:hover, .primary:hover, .cart-trigger:hover { transform: translateY(-1px); }
+    .empty { grid-column: 1 / -1; padding: var(--space-8); border: 1px dashed var(--stone); border-radius: var(--card-radius); text-align: center; color: var(--text-secondary); }
+    .order-panel {
+      margin-top: var(--space-12); padding: var(--space-6);
+      background: var(--oat); border-radius: var(--panel-radius);
+    }
+    .order-panel h2 { font-size: var(--font-2xl); }
+    .cart-empty { padding: var(--space-4) 0; color: var(--text-secondary); }
+    .cart-list { display: grid; gap: var(--space-3); margin: var(--space-4) 0; }
+    .cart-row { display: grid; grid-template-columns: 1fr auto; gap: var(--space-3); align-items: center; padding-bottom: var(--space-3); border-bottom: 1px solid var(--stone); }
+    .cart-item-name { font-weight: var(--weight-bold); }
+    .cart-item-sub { display: block; color: var(--text-secondary); font-size: var(--font-sm); }
+    .cart-controls { display: flex; align-items: center; gap: var(--space-2); }
+    .qty-btn, .remove-btn { min-width: var(--space-8); min-height: var(--space-8); background: var(--flour); color: var(--charcoal); }
+    .remove-btn { padding-inline: var(--space-2); color: var(--cocoa); }
+    .total-row { display: flex; justify-content: space-between; gap: var(--space-3); padding-top: var(--space-3); font-size: var(--font-lg); font-weight: var(--weight-bold); }
+    .pickup-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-3); margin-top: var(--space-6); }
+    label { display: block; margin-bottom: var(--space-1); font-size: var(--font-sm); font-weight: var(--weight-bold); }
+    select, input {
+      width: 100%; min-height: 48px; padding: var(--space-3);
+      color: var(--text-primary); background: var(--white);
+      border: 1px solid var(--border-strong); border-radius: var(--control-radius);
+    }
+    .primary, .secondary { width: 100%; min-height: 48px; padding: var(--space-3) var(--space-4); font-weight: var(--weight-bold); }
+    .primary { margin-top: var(--space-4); background: var(--charcoal); color: var(--flour); }
+    .secondary { margin-top: var(--space-2); background: var(--flour); color: var(--charcoal); border: 1px solid var(--stone); }
+    .primary:disabled { opacity: .45; cursor: not-allowed; }
+    .confirmation {
+      display: none; max-width: 720px; margin: var(--space-8) auto;
+      padding: var(--space-8); background: var(--white); border: 1px solid var(--border-subtle);
+      border-radius: var(--panel-radius); box-shadow: var(--shadow-medium); text-align: center;
+    }
+    .confirmation.show { display: block; }
+    .confirmation-mark { display: inline-grid; place-items: center; width: var(--space-12); height: var(--space-12); border-radius: var(--radius-pill); background: var(--oat); color: var(--cocoa); font-size: var(--font-2xl); }
+    .confirmation-title { margin-top: var(--space-4); font-size: var(--font-3xl); }
+    .order-number { display: inline-block; margin: var(--space-4) 0; padding: var(--space-2) var(--space-4); background: var(--charcoal); color: var(--gold); border-radius: var(--control-radius); font-weight: var(--weight-bold); letter-spacing: .08em; }
+    .confirmation-details { margin: var(--space-4) 0; padding: var(--space-4); background: var(--flour); border-radius: var(--card-radius); text-align: left; }
+    .footer { padding: var(--space-6) var(--page-gutter); background: var(--charcoal); color: var(--oat); text-align: center; font-size: var(--font-sm); }
+    .footer strong { color: var(--flour); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (min-width: 720px) {
+      .menu-tools { grid-template-columns: minmax(220px, 1fr) auto; align-items: center; }
+      .pickup-grid { grid-template-columns: 1fr 1fr; }
+      .order-panel { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); align-items: start; }
+      .order-panel > .panel-intro { grid-column: 1 / -1; }
+      .cart-area { min-width: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="wordmark">FORNO</div>
+      <div class="topbar-note">non solo food</div>
+    </div>
+    <button class="cart-trigger" id="jump-cart" type="button" aria-label="Go to your basket">
+      Your basket <span class="count" id="cart-count">0</span>
+    </button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Tear · Dip · Pass · Share</p>
+      <h1>Good things are<br>worth gathering for.</h1>
+      <p class="hero-copy">Browse the FORNO menu, see every price and choose what you’d like us to prepare. Your table can start here.</p>
+      <div class="hero-meta">
+        <span class="meta-chip">Made for sharing</span>
+        <span class="meta-chip">Order ahead</span>
+        <span class="meta-chip">Pickup in Florence</span>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section aria-labelledby="menu-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">The menu</p>
+          <h2 id="menu-title">A little of everything.</h2>
+          <p class="muted">Clear choices, honest prices. Add a favourite to your basket.</p>
+        </div>
+      </div>
+      <div class="menu-tools">
+        <label class="sr-only" for="search">Search the menu</label>
+        <input class="search" id="search" type="search" placeholder="Search dishes or ingredients…">
+        <nav class="categories" id="categories" aria-label="Menu categories"></nav>
+      </div>
+      <div class="menu-grid" id="menu-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="order-panel" id="order-panel" aria-labelledby="basket-title">
+      <div class="panel-intro">
+        <p class="eyebrow">Almost yours</p>
+        <h2 id="basket-title">Your basket</h2>
+        <p class="muted">Review your choices and pick a collection time.</p>
+      </div>
+      <div class="cart-area">
+        <div id="cart-content" class="cart-empty">Your basket is waiting for something good.</div>
+        <div class="total-row"><span>Order total</span><span id="cart-total">€0.00</span></div>
+        <div class="pickup-grid">
+          <div>
+            <label for="pickup-day">Pickup day</label>
+            <select id="pickup-day">
+              <option value="Today">Today</option>
+              <option value="Tomorrow">Tomorrow</option>
+            </select>
+          </div>
+          <div>
+            <label for="pickup-time">Pickup time</label>
+            <select id="pickup-time">
+              <option value="12:00">12:00</option>
+              <option value="12:30">12:30</option>
+              <option value="13:00">13:00</option>
+              <option value="13:30">13:30</option>
+              <option value="18:30">18:30</option>
+              <option value="19:00">19:00</option>
+              <option value="19:30">19:30</option>
+              <option value="20:00">20:00</option>
+              <option value="20:30">20:30</option>
+            </select>
+          </div>
+        </div>
+        <button class="primary" id="place-order" type="button" disabled>Confirm order</button>
+        <p class="muted" style="font-size:var(--font-xs); margin-bottom:0;">Demo only — no payment is collected and no order is sent to a restaurant.</p>
+      </div>
+    </section>
+
+    <section class="confirmation" id="confirmation" aria-live="polite" aria-labelledby="confirmation-heading">
+      <div class="confirmation-mark" aria-hidden="true">✓</div>
+      <p class="eyebrow">Order received · Demo</p>
+      <h2 class="confirmation-title" id="confirmation-heading">That’s a good choice.</h2>
+      <p class="muted">Your mock order is confirmed. Keep this number for your collection.</p>
+      <div class="order-number" id="order-number">FORNO-000000</div>
+      <div class="confirmation-details" id="confirmation-details"></div>
+      <button class="primary" id="new-order" type="button">Start a new order</button>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="footer-inner"><strong>FORNO</strong> · Good food, good company. · Florence</div></footer>
+
+  <script>
+    const menu = [
+      {id:1,name:"House focaccia",category:"Bread",price:4.5,description:"Warm, olive-oil-rich focaccia with rosemary and sea salt.",tag:"From the oven",symbol:"✳"},
+      {id:2,name:"Sourdough & whipped butter",category:"Bread",price:5.5,description:"Slow-fermented sourdough with soft cultured butter.",tag:"For the table",symbol:"◒"},
+      {id:3,name:"Garlic pizza bread",category:"Bread",price:6,description:"Baked dough, roasted garlic, herbs and extra virgin olive oil.",tag:"To share",symbol:"✳"},
+      {id:4,name:"Burrata & tomato",category:"Small plates",price:12,description:"Creamy burrata, ripe tomato, basil and olive oil.",tag:"Vegetarian",symbol:"◉"},
+      {id:5,name:"Whipped ricotta",category:"Small plates",price:8,description:"Silky ricotta, lemon zest, herbs and toasted bread.",tag:"Vegetarian",symbol:"◒"},
+      {id:6,name:"Marinated olives",category:"Small plates",price:5,description:"Mixed olives with citrus peel and warm herbs.",tag:"Vegan",symbol:"●"},
+      {id:7,name:"Crispy artichokes",category:"Small plates",price:9,description:"Golden artichokes with lemon and a little sea salt.",tag:"Vegetarian",symbol:"✿"},
+      {id:8,name:"Roasted peppers",category:"Small plates",price:8.5,description:"Sweet peppers, capers, parsley and aged vinegar.",tag:"Vegan",symbol:"◒"},
+      {id:9,name:"Beef carpaccio",category:"Small plates",price:14,description:"Thinly sliced beef, rocket, parmesan and lemon.",tag:"House favourite",symbol:"◉"},
+      {id:10,name:"Seasonal salad",category:"Small plates",price:10,description:"Leaves, seasonal vegetables, seeds and house dressing.",tag:"Seasonal",symbol:"✿"},
+      {id:11,name:"Margherita",category:"Pizza",price:11,description:"Tomato, fior di latte, basil and extra virgin olive oil.",tag:"Classic",symbol:"◉"},
+      {id:12,name:"Soppressata",category:"Pizza",price:14,description:"Tomato, mozzarella, spicy salami and honey.",tag:"A little heat",symbol:"◉"},
+      {id:13,name:"Mushroom & thyme",category:"Pizza",price:13.5,description:"Roasted mushrooms, mozzarella, thyme and garlic cream.",tag:"Vegetarian",symbol:"✿"},
+      {id:14,name:"Potato & rosemary",category:"Pizza",price:12.5,description:"Thin potato, rosemary, mozzarella and black pepper.",tag:"Vegetarian",symbol:"✳"},
+      {id:15,name:"Nduja & stracciatella",category:"Pizza",price:15,description:"Spicy nduja, cool stracciatella and fresh basil.",tag:"House favourite",symbol:"◉"},
+      {id:16,name:"Pappardelle al ragù",category:"Pasta",price:16,description:"Wide ribbons of pasta with slow-cooked beef ragù.",tag:"House-made",symbol:"〰"},
+      {id:17,name:"Rigatoni alla norma",category:"Pasta",price:14,description:"Tomato, aubergine, basil and salted ricotta.",tag:"Vegetarian",symbol:"〰"},
+      {id:18,name:"Lemon butter linguine",category:"Pasta",price:15,description:"Linguine with lemon, butter, parmesan and parsley.",tag:"Bright & rich",symbol:"〰"},
+      {id:19,name:"Gnocchi & brown butter",category:"Pasta",price:15.5,description:"Soft potato gnocchi, brown butter, sage and parmesan.",tag:"Vegetarian",symbol:"〰"},
+      {id:20,name:"Tiramisu",category:"Something sweet",price:7,description:"Espresso-soaked layers with mascarpone and cocoa.",tag:"House-made",symbol:"♡"},
+      {id:21,name:"Olive oil cake",category:"Something sweet",price:6.5,description:"Soft citrus cake with a delicate olive-oil crumb.",tag:"Vegetarian",symbol:"♡"},
+      {id:22,name:"Panna cotta",category:"Something sweet",price:6,description:"Vanilla cream with seasonal fruit.",tag:"Seasonal",symbol:"♡"},
+      {id:23,name:"Affogato",category:"Something sweet",price:5.5,description:"Vanilla gelato with a shot of hot espresso.",tag:"Classic",symbol:"☼"},
+      {id:24,name:"Sparkling water",category:"Drinks",price:3,description:"Chilled sparkling mineral water.",tag:"500 ml",symbol:"◌"},
+      {id:25,name:"Blood orange soda",category:"Drinks",price:4,description:"Italian blood orange soda, served cold.",tag:"Soft drink",symbol:"◌"},
+      {id:26,name:"Espresso",category:"Drinks",price:2,description:"A short, rich Italian espresso.",tag:"Coffee",symbol:"☼"}
+    ];
+
+    const categories = ["All", ...new Set(menu.map(item => item.category))];
+    const cart = new Map();
+    let activeCategory = "All";
+
+    const euro = value => new Intl.NumberFormat("it-IT", {style:"currency", currency:"EUR"}).format(value);
+    const menuGrid = document.getElementById("menu-grid");
+    const cartContent = document.getElementById("cart-content");
+    const cartTotal = document.getElementById("cart-total");
+    const cartCount = document.getElementById("cart-count");
+    const placeOrder = document.getElementById("place-order");
+
+    function renderCategories() {
+      const holder = document.getElementById("categories");
+      holder.innerHTML = "";
+      categories.forEach(category => {
+        const button = document.createElement("button");
+        button.className = "category";
+        button.type = "button";
+        button.textContent = category;
+        button.setAttribute("aria-pressed", String(activeCategory === category));
+        button.addEventListener("click", () => {
+          activeCategory = category;
+          renderCategories();
+          renderMenu();
+        });
+        holder.appendChild(button);
+      });
+    }
+
+    function renderMenu() {
+      const query = document.getElementById("search").value.trim().toLowerCase();
+      const items = menu.filter(item =>
+        (activeCategory === "All" || item.category === activeCategory) &&
+        (item.name.toLowerCase().includes(query) || item.description.toLowerCase().includes(query) || item.category.toLowerCase().includes(query))
+      );
+      menuGrid.innerHTML = "";
+      if (!items.length) {
+        menuGrid.innerHTML = '<div class="empty">No dishes found. Try another search.</div>';
+        return;
+      }
+      items.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "dish-card";
+        card.innerHTML = `
+          <div class="dish-art" aria-hidden="true">${item.symbol}<span>${item.category}</span></div>
+          <div class="dish-content">
+            <div class="dish-top"><h3 class="dish-name"></h3><span class="price">${euro(item.price)}</span></div>
+            <p class="dish-description"></p>
+            <div class="dish-bottom"><span class="tag">${item.tag}</span><button class="add-btn" type="button" aria-label="Add ${item.name} to basket">Add +</button></div>
+          </div>`;
+        card.querySelector(".dish-name").textContent = item.name;
+        card.querySelector(".dish-description").textContent = item.description;
+        card.querySelector(".add-btn").addEventListener("click", () => addToCart(item.id));
+        menuGrid.appendChild(card);
+      });
+    }
+
+    function addToCart(id) {
+      cart.set(id, (cart.get(id) || 0) + 1);
+      renderCart();
+    }
+    function changeQuantity(id, amount) {
+      const next = (cart.get(id) || 0) + amount;
+      if (next <= 0) cart.delete(id); else cart.set(id, next);
+      renderCart();
+    }
+    function renderCart() {
+      const entries = [...cart.entries()];
+      const count = entries.reduce((sum, [, qty]) => sum + qty, 0);
+      const total = entries.reduce((sum, [id, qty]) => sum + menu.find(item => item.id === id).price * qty, 0);
+      cartCount.textContent = count;
+      cartTotal.textContent = euro(total);
+      placeOrder.disabled = count === 0;
+      if (!entries.length) {
+        cartContent.className = "cart-empty";
+        cartContent.textContent = "Your basket is waiting for something good.";
+        return;
+      }
+      cartContent.className = "cart-list";
+      cartContent.innerHTML = "";
+      entries.forEach(([id, qty]) => {
+        const item = menu.find(entry => entry.id === id);
+        const row = document.createElement("div");
+        row.className = "cart-row";
+        row.innerHTML = `
+          <div><span class="cart-item-name"></span><span class="cart-item-sub">${euro(item.price)} each · ${euro(item.price * qty)}</span></div>
+          <div class="cart-controls">
+            <button class="qty-btn" type="button" aria-label="Decrease quantity">−</button>
+            <span>${qty}</span>
+            <button class="qty-btn" type="button" aria-label="Increase quantity">+</button>
+            <button class="remove-btn" type="button">Remove</button>
+          </div>`;
+        row.querySelector(".cart-item-name").textContent = item.name;
+        const buttons = row.querySelectorAll(".qty-btn");
+        buttons[0].addEventListener("click", () => changeQuantity(id, -1));
+        buttons[1].addEventListener("click", () => changeQuantity(id, 1));
+        row.querySelector(".remove-btn").addEventListener("click", () => { cart.delete(id); renderCart(); });
+        cartContent.appendChild(row);
+      });
+    }
+
+    function confirmOrder() {
+      if (!cart.size) return;
+      const entries = [...cart.entries()];
+      const total = entries.reduce((sum, [id, qty]) => sum + menu.find(item => item.id === id).price * qty, 0);
+      const number = "FORNO-" + Math.floor(100000 + Math.random() * 900000);
+      const day = document.getElementById("pickup-day").value;
+      const time = document.getElementById("pickup-time").value;
+      const lines = entries.map(([id, qty]) => {
+        const item = menu.find(entry => entry.id === id);
+        return `<div>${qty} × ${item.name} <strong style="float:right">${euro(item.price * qty)}</strong></div>`;
+      }).join("");
+      document.getElementById("order-number").textContent = number;
+      document.getElementById("confirmation-details").innerHTML =
+        `<p><strong>Pickup:</strong> ${day}, ${time}</p>${lines}<hr><p><strong>Total: ${euro(total)}</strong></p>`;
+      document.getElementById("confirmation").classList.add("show");
+      document.getElementById("confirmation").scrollIntoView({behavior:"smooth", block:"center"});
+    }
+
+    document.getElementById("search").addEventListener("input", renderMenu);
+    document.getElementById("jump-cart").addEventListener("click", () => document.getElementById("order-panel").scrollIntoView({behavior:"smooth"}));
+    placeOrder.addEventListener("click", confirmOrder);
+    document.getElementById("new-order").addEventListener("click", () => {
+      cart.clear();
+      renderCart();
+      document.getElementById("confirmation").classList.remove("show");
+      document.getElementById("order-panel").scrollIntoView({behavior:"smooth"});
+    });
+
+    renderCategories();
+    renderMenu();
+    renderCart();
+  </script>
+</body>
+</html>
