@@ -131,6 +131,14 @@
     .hero-meta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); color: var(--oat); font-size: var(--font-sm); }
     .meta-chip { padding: var(--space-1) var(--space-3); border: 1px solid var(--cocoa); border-radius: var(--radius-pill); }
     main { padding: var(--space-10) var(--page-gutter) var(--space-16); }
+    .flow-strip {
+      display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4);
+      margin: 0 0 var(--space-10); padding: var(--space-4);
+      border: 1px solid var(--border-subtle); border-radius: var(--card-radius);
+      background: var(--white); color: var(--text-secondary); font-size: var(--font-sm);
+    }
+    .flow-strip span { white-space: nowrap; }
+    .flow-strip b { margin-right: var(--space-1); color: var(--text-primary); }
     .section-heading { display: flex; align-items: end; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-6); }
     h2 { font-size: var(--font-3xl); }
     .muted { color: var(--text-secondary); }
@@ -162,6 +170,9 @@
     .price { flex: 0 0 auto; color: var(--cocoa); font-weight: var(--weight-bold); }
     .dish-description { margin: 0; color: var(--text-secondary); font-size: var(--font-sm); }
     .dish-bottom { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-top: auto; padding-top: var(--space-3); }
+    .dish-meta { display: grid; gap: var(--space-1); }
+    .availability { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--cocoa); font-size: var(--font-xs); }
+    .availability i { width: 7px; height: 7px; border-radius: var(--radius-pill); background: var(--cocoa); }
     .tag { color: var(--cocoa); font-size: var(--font-xs); }
     .add-btn {
       border: 0; border-radius: var(--control-radius); padding: var(--space-2) var(--space-3);
@@ -183,9 +194,10 @@
     .qty-btn, .remove-btn { min-width: var(--space-8); min-height: var(--space-8); background: var(--flour); color: var(--charcoal); }
     .remove-btn { padding-inline: var(--space-2); color: var(--cocoa); }
     .total-row { display: flex; justify-content: space-between; gap: var(--space-3); padding-top: var(--space-3); font-size: var(--font-lg); font-weight: var(--weight-bold); }
-    .pickup-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-3); margin-top: var(--space-6); }
+    .demo-note { margin: var(--space-3) 0 0; font-size: var(--font-xs); }
+    .summary-lines { display: grid; gap: var(--space-3); text-align: left; }
     label { display: block; margin-bottom: var(--space-1); font-size: var(--font-sm); font-weight: var(--weight-bold); }
-    select, input {
+    input {
       width: 100%; min-height: 48px; padding: var(--space-3);
       color: var(--text-primary); background: var(--white);
       border: 1px solid var(--border-strong); border-radius: var(--control-radius);
@@ -207,9 +219,15 @@
     .footer { padding: var(--space-6) var(--page-gutter); background: var(--charcoal); color: var(--oat); text-align: center; font-size: var(--font-sm); }
     .footer strong { color: var(--flour); }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    @media (max-width: 560px) {
+      .flow-strip { gap: var(--space-2) var(--space-3); }
+      .hero { padding-top: var(--space-10); }
+      main { padding-inline: var(--space-4); }
+      .order-panel { padding: var(--space-4); }
+    }
     @media (min-width: 720px) {
       .menu-tools { grid-template-columns: minmax(220px, 1fr) auto; align-items: center; }
-      .pickup-grid { grid-template-columns: 1fr 1fr; }
       .order-panel { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); align-items: start; }
       .order-panel > .panel-intro { grid-column: 1 / -1; }
       .cart-area { min-width: 0; }
@@ -242,12 +260,15 @@
   </section>
 
   <main>
+    <nav class="flow-strip" aria-label="How ordering works">
+      <span><b>01</b> Browse</span><span><b>02</b> Choose</span><span><b>03</b> Review</span><span><b>04</b> Confirm</span><span><b>05</b> Order summary</span>
+    </nav>
     <section aria-labelledby="menu-title">
       <div class="section-heading">
         <div>
           <p class="eyebrow">The menu</p>
           <h2 id="menu-title">A little of everything.</h2>
-          <p class="muted">Clear choices, honest prices. Add a favourite to your basket.</p>
+          <p class="muted">Explore every dish, see what is available and know the price before you choose.</p>
         </div>
       </div>
       <div class="menu-tools">
@@ -260,46 +281,23 @@
 
     <section class="order-panel" id="order-panel" aria-labelledby="basket-title">
       <div class="panel-intro">
-        <p class="eyebrow">Almost yours</p>
+        <p class="eyebrow">Step 03 · Review</p>
         <h2 id="basket-title">Your basket</h2>
-        <p class="muted">Review your choices and pick a collection time.</p>
+        <p class="muted">Check each dish, quantity and price. Your total is always visible before confirmation.</p>
       </div>
       <div class="cart-area">
         <div id="cart-content" class="cart-empty">Your basket is waiting for something good.</div>
         <div class="total-row"><span>Order total</span><span id="cart-total">€0.00</span></div>
-        <div class="pickup-grid">
-          <div>
-            <label for="pickup-day">Pickup day</label>
-            <select id="pickup-day">
-              <option value="Today">Today</option>
-              <option value="Tomorrow">Tomorrow</option>
-            </select>
-          </div>
-          <div>
-            <label for="pickup-time">Pickup time</label>
-            <select id="pickup-time">
-              <option value="12:00">12:00</option>
-              <option value="12:30">12:30</option>
-              <option value="13:00">13:00</option>
-              <option value="13:30">13:30</option>
-              <option value="18:30">18:30</option>
-              <option value="19:00">19:00</option>
-              <option value="19:30">19:30</option>
-              <option value="20:00">20:00</option>
-              <option value="20:30">20:30</option>
-            </select>
-          </div>
-        </div>
         <button class="primary" id="place-order" type="button" disabled>Confirm order</button>
-        <p class="muted" style="font-size:var(--font-xs); margin-bottom:0;">Demo only — no payment is collected and no order is sent to a restaurant.</p>
+        <p class="muted demo-note">Prototype only — no payment is collected and no order is sent to FORNO.</p>
       </div>
     </section>
 
     <section class="confirmation" id="confirmation" aria-live="polite" aria-labelledby="confirmation-heading">
       <div class="confirmation-mark" aria-hidden="true">✓</div>
-      <p class="eyebrow">Order received · Demo</p>
+      <p class="eyebrow">Step 05 · Order summary · Demo</p>
       <h2 class="confirmation-title" id="confirmation-heading">That’s a good choice.</h2>
-      <p class="muted">Your mock order is confirmed. Keep this number for your collection.</p>
+      <p class="muted">Your demo order is confirmed. Here is a summary of the dishes you selected.</p>
       <div class="order-number" id="order-number">FORNO-000000</div>
       <div class="confirmation-details" id="confirmation-details"></div>
       <button class="primary" id="new-order" type="button">Start a new order</button>
@@ -382,11 +380,11 @@
         const card = document.createElement("article");
         card.className = "dish-card";
         card.innerHTML = `
-          <div class="dish-art" aria-hidden="true">${item.symbol}<span>${item.category}</span></div>
+          <div class="dish-art" role="img" aria-label="Illustrative menu artwork for ${item.name}">${item.symbol}<span>${item.category} · menu artwork</span></div>
           <div class="dish-content">
             <div class="dish-top"><h3 class="dish-name"></h3><span class="price">${euro(item.price)}</span></div>
             <p class="dish-description"></p>
-            <div class="dish-bottom"><span class="tag">${item.tag}</span><button class="add-btn" type="button" aria-label="Add ${item.name} to basket">Add +</button></div>
+            <div class="dish-bottom"><div class="dish-meta"><span class="tag">${item.tag}</span><span class="availability"><i aria-hidden="true"></i> Available</span></div><button class="add-btn" type="button" aria-label="Add ${item.name} to basket">Add +</button></div>
           </div>`;
         card.querySelector(".dish-name").textContent = item.name;
         card.querySelector(".dish-description").textContent = item.description;
@@ -444,15 +442,13 @@
       const entries = [...cart.entries()];
       const total = entries.reduce((sum, [id, qty]) => sum + menu.find(item => item.id === id).price * qty, 0);
       const number = "FORNO-" + Math.floor(100000 + Math.random() * 900000);
-      const day = document.getElementById("pickup-day").value;
-      const time = document.getElementById("pickup-time").value;
       const lines = entries.map(([id, qty]) => {
         const item = menu.find(entry => entry.id === id);
         return `<div>${qty} × ${item.name} <strong style="float:right">${euro(item.price * qty)}</strong></div>`;
       }).join("");
       document.getElementById("order-number").textContent = number;
       document.getElementById("confirmation-details").innerHTML =
-        `<p><strong>Pickup:</strong> ${day}, ${time}</p>${lines}<hr><p><strong>Total: ${euro(total)}</strong></p>`;
+        `<div class="summary-lines">${lines}</div><hr><p><strong>Total: ${euro(total)}</strong></p>`;
       document.getElementById("confirmation").classList.add("show");
       document.getElementById("confirmation").scrollIntoView({behavior:"smooth", block:"center"});
     }
